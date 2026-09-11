@@ -14,7 +14,6 @@ qTest <- FALSE
 #' @param long \code{character}, column name of the longitudes.
 #' @param lat \code{character}, column name of the latitudes.
 #' @param tax \code{character}, used only in the \code{data.frame} method. Column name of groups (e.g. taxa) that allows the iteration of the method for multiple groups.
-#' @param duplicates \code{logical}, should identical coordinates be included in the calculation (default is \code{FALSE})
 #' @param q \code{numeric}, a value between 0 and 1, the quantile. 
 #' @param dm If there is a pre-made distance matrix, it can be plugged in here. If this is provided, the default coordinates will not be used.
 #' @param full \code{logical}, should only the estimate (\code{FALSE}) be returned, or additional data as well?(\code{TRUE}).
@@ -47,7 +46,7 @@ setGeneric(
 setMethod(
 	"mstlength",
 	signature=c(x="matrix", s="missing"),
-	definition=function(x, dm=NULL, long=NULL, lat=NULL, duplicates=FALSE, plot=FALSE, plot.args=NULL, full=FALSE, q=1){
+	definition=function(x, dm=NULL, long=NULL, lat=NULL, plot=FALSE, plot.args=NULL, full=FALSE, q=1){
 
 		# if the columns are given, make sure they are interpreted right!
 		if(!is.null(long) | !is.null(lat)) x <- x[, c(long, lat), drop=FALSE]
@@ -56,7 +55,7 @@ setMethod(
 		if(full) xOrig <- x
 
 		# if given
-		if(!duplicates) x <- unique(x)
+		x <- unique(x)
 
 		# omit missing
 		x <- x[!is.na(x[,1]) & !is.na(x[,2]),, drop=FALSE]
@@ -73,7 +72,7 @@ setMethod(
 					class(retObj) <- "orange"
 					return(retObj)
 				}else{
-					return(NA) 
+					return(0) 
 				}
 			}
 			dm <- icosa::arcdistmat(x)
@@ -96,11 +95,11 @@ setMethod(
 setMethod(
 	"mstlength",
 	signature=c(x="data.frame", s="missing"),
-	definition=function(x, long="long", lat="lat", tax=NULL, dm=NULL, duplicates=FALSE, q=1, plot=FALSE, plot.args=NULL, full=FALSE){
+	definition=function(x, long="long", lat="lat", tax=NULL, dm=NULL, q=1, plot=FALSE, plot.args=NULL, full=FALSE){
 		# the same as the matrix method
 		if(is.null(tax)){
 			x <- as.matrix(x[, c(long, lat)])
-			result <- mstlength(x, long=long, lat=lat, duplicates=duplicates, dm=dm,
+			result <- mstlength(x, long=long, lat=lat, dm=dm,
 				q=q, plot=plot, plot.args=plot.args, full=full)
 		}else{
 			if(full) stop("Full output not yet implemented for tax-wise iteration.")
@@ -113,7 +112,7 @@ setMethod(
 
 						# get rid of unnecessary recursion
 						a <- as.matrix(a)
-						result <- mstlength(a, long=long, lat=lat, duplicates=duplicates, dm=dm,
+						result <- mstlength(a, long=long, lat=lat, dm=dm,
 							q=q, plot=FALSE, plot.args=plot.args, full=full)
 						}
 					)
