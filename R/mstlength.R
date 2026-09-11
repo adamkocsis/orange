@@ -131,6 +131,35 @@ setMethod(
 	}
 )
 
+# uses the matrix method
+#' @rdname mstlength
+setMethod(
+	"mstlength",
+	signature=c(x="matrix", s="trigrid"),
+	definition=function(x, s, long=NULL, lat=NULL, tax=NULL, dm=NULL, q=1, plot=FALSE, plot.args=NULL, full=FALSE){
+		# if the columns are given, make sure they are interpreted right!
+		if(!is.null(long) | !is.null(lat)) x <- x[, c(long, lat), drop=FALSE]
+		if(nrow(x)==0){
+			if(!full){
+				return(0)
+			}else{
+
+			}
+		}
+
+		# locate the occurrences
+		cells <- icosa::locate(s, x)
+
+		# find the centers
+		newCoords <- icosa::centers(s)[levels(factor(cells)),, drop=FALSE]
+
+		# call to matrix method
+		res <- mstlength(newCoords, q=q, full=full) 
+
+		return(res)
+		 
+	}
+)
 
 ################################################################################
 # Internals
