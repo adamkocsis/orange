@@ -142,6 +142,17 @@ setMethod(
 			if(!full){
 				return(0)
 			}else{
+				# empty object
+				res <- list(
+					estimate = 0,
+					cells = matrix(nrow=0, ncol=2),
+					index = matrix(nrow=0, ncol=2),
+					show = matrix(nrow=0, ncol=2)
+
+				)
+				class(res) <- c(class(res), "orange")
+				return(res)
+				
 
 			}
 		}
@@ -159,7 +170,11 @@ setMethod(
 		if(plot){
 			plot(s, rownames(newCoords), add=TRUE, col="#00661144", border="#FFFFeF44")
 		}
-
+		if(full){
+			res$cells <- newCoords
+			res <- res[c("estimate", "cells", "index", "show")]
+			class(res) <- c(class(res), "orange")
+		}
 
 		return(res)
 		 
