@@ -152,8 +152,14 @@ setMethod(
 		# find the centers
 		newCoords <- icosa::centers(s)[levels(factor(cells)),, drop=FALSE]
 
-		# call to matrix method
-		res <- mstlength(newCoords, q=q, full=full) 
+		# the MST
+		res <- mstlength(newCoords, q=q, full=full, plot=plot, plot.args=plot.args) 
+
+		# add an image of occupied cells
+		if(plot){
+			plot(s, rownames(newCoords), add=TRUE, col="#00661144", border="#FFFFeF44")
+		}
+
 
 		return(res)
 		 

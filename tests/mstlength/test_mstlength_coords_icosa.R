@@ -70,19 +70,19 @@ expect_equal(occSingle, 0)
 expect_error(mstlength(matSingle, s=hex, duplicates=TRUE))
 expect_error(mstlength(matSingle, s=hex, duplicates=FALSE))
  
-## ## Plotting
-## # error without something to draw on
-## p <- dev.cur()
-## while(p!=1){
-## 	dev.off()
-## 	p <- dev.cur()
-## }
-## expect_silent(occPlot <- occupancy(mat, hex, plot=TRUE))
+## Plotting
+# error without something to draw on
+p <- dev.cur()
+while(p!=1){
+	dev.off()
+	p <- dev.cur()
+}
+expect_silent(occPlot <- mstlength(x=mat, s=bhex, plot=TRUE))
 
 
-## # normal plotting
-## plot(NULL, xlim=c(-180, 180), ylim=c(-90, 90))
-## expect_silent(occPlot <- occupancy(mat, hex, plot=TRUE))
+# normal plotting
+plot(NULL, xlim=c(-180, 180), ylim=c(-90, 90))
+expect_silent(occPlot <- occupancy(mat, hex, plot=TRUE))
 
 
 
