@@ -167,133 +167,135 @@ expect_error(mstlength(x=mat, s=hex, long="sdf",lat="sdf"))
 expect_error(mstlength(mat, hex, q=0.7))
 
 
-## ################################################################################
-## # 2. Single data.frame methods
-## ################################################################################
+################################################################################
+# 2. Single data.frame methods
+################################################################################
 
-## #-------------------------------------------------------------------------------
-## # Estimate only
-## #-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+# Estimate only
+#-------------------------------------------------------------------------------
 
-## ## Complete dataset
-## expect_silent(occDF <- occupancy(x=nobilis, long="decimalLongitude",lat="decimalLatitude", s=hex))
-## manual <- function(x, s){
-## 	# get rid of missing vals
-## 	cellsManual <- levels(factor((locate(s,x[, c("decimalLongitude", "decimalLatitude")] ))))
-## 	length(cellsManual)
-## }
-## expect_equal(manual(x=nobilis, s=hex), occDF)
-## expect_equal(occ, occDF)
+## Complete dataset
+expect_silent(mstDF <- mstlength(x=nobilis, long="decimalLongitude",lat="decimalLatitude", s=hex))
+manualdf <- function(x, s){
+	# get rid of missing vals
+	xmat <- as.matrix(x[, c("decimalLongitude", "decimalLatitude")])
+	manual(xmat, s)
+}
+expect_equal(manualdf(x=nobilis, s=hex), mstDF)
+expect_equal(mst, mstDF)
 
-## ## With missing values
-## ### First
-## dfFirstNA <- nobilis
-## dfFirstNA[1, ] <- NA
-## expect_silent(occFirstNAdf <- occupancy(dfFirstNA, long="decimalLongitude",lat="decimalLatitude",s=hex))
-## expect_equal(occFirstNAdf, manual(dfFirstNA, s=hex))
-## expect_silent(occFirstNA,occFirstNAdf)
+## With missing values
+### First
+dfFirstNA <- nobilis
+dfFirstNA[1, ] <- NA
+expect_silent(mstFirstNAdf <- mstlength(dfFirstNA, long="decimalLongitude",lat="decimalLatitude",s=hex))
+expect_equal(mstFirstNAdf, manualdf(dfFirstNA, s=hex))
+expect_silent(mstFirstNA,mstFirstNAdf)
 
-## ### Second
-## dfSecondNA <- nobilis
-## dfSecondNA[2, ] <- NA
-## expect_silent(occSecondNAdf <- occupancy(dfSecondNA, long="decimalLongitude",lat="decimalLatitude",s=hex))
-## expect_equal(occSecondNAdf, manual(dfSecondNA, s=hex))
-## expect_silent(occSecondNA,occSecondNAdf)
+### Second
+dfSecondNA <- nobilis
+dfSecondNA[2, ] <- NA
+expect_silent(mstSecondNAdf <- mstlength(dfSecondNA, long="decimalLongitude",lat="decimalLatitude",s=hex))
+expect_equal(mstSecondNAdf, manualdf(dfSecondNA, s=hex))
+expect_silent(mstSecondNA,mstSecondNAdf)
 
-## ### Last 
-## dfLastNA <- nobilis
-## dfLastNA[nrow(nobilis), ] <- NA
-## expect_silent(occLastNAdf <- occupancy(dfLastNA, long="decimalLongitude",lat="decimalLatitude",s=hex))
-## expect_equal(occLastNAdf, manual(dfLastNA, s=hex))
-## expect_silent(occLastNA,occLastNAdf)
+### Last 
+dfLastNA <- nobilis
+dfLastNA[nrow(nobilis), ] <- NA
+expect_silent(mstLastNAdf <- mstlength(dfLastNA, long="decimalLongitude",lat="decimalLatitude",s=hex))
+expect_equal(mstLastNAdf, manualdf(dfLastNA, s=hex))
+expect_silent(mstLastNA,mstLastNAdf)
 
-## ## 0-length data 
-## dfZero <- nobilis[0,]
-## expect_silent(occZerodf <- occupancy(dfZero, long="decimalLongitude",lat="decimalLatitude",s=hex))
-## expect_equal(occZerodf, 0L)
+## 0-length data 
+dfZero <- nobilis[0,]
+expect_silent(mstZerodf <- mstlength(dfZero, long="decimalLongitude",lat="decimalLatitude",s=hex))
+expect_equal(mstZerodf, 0L)
 
-## ## Singular data
-## dfSingle <- nobilis[1,,drop=FALSE]
-## expect_silent(occSingledf <- occupancy(dfSingle, long="decimalLongitude",lat="decimalLatitude",s=hex))
-## expect_equal(occSingledf, 1L)
+## Singular data
+dfSingle <- nobilis[1,,drop=FALSE]
+expect_silent(mstSingledf <- mstlength(dfSingle, long="decimalLongitude",lat="decimalLatitude",s=hex))
+expect_equal(mstSingledf, 0L)
 
-## ## Duplicates=TRUE
-## expect_error(occupancy(dfSingle, long="decimalLongitude",lat="decimalLatitude", s=hex, duplicates=TRUE))
-## expect_error(occupancy(dfSingle, long="decimalLongitude",lat="decimalLatitude", s=hex, duplicates=FALSE))
+## Duplicates=TRUE
+expect_error(mstlength(dfSingle, long="decimalLongitude",lat="decimalLatitude", s=hex, duplicates=TRUE))
+expect_error(mstlength(dfSingle, long="decimalLongitude",lat="decimalLatitude", s=hex, duplicates=FALSE))
  
-## ## Plotting
-## # error without something to draw on
-## p <- dev.cur()
-## while(p!=1){
-## 	dev.off()
-## 	p <- dev.cur()
-## }
-## expect_silent(occPlot <- occupancy(nobilis, long="decimalLongitude",lat="decimalLatitude", hex, plot=TRUE))
+## Plotting
+# error without something to draw on
+p <- dev.cur()
+while(p!=1){
+	dev.off()
+	p <- dev.cur()
+}
+expect_silent(mstPlot <- mstlength(nobilis, long="decimalLongitude",lat="decimalLatitude", hex, plot=TRUE))
 
 
-## # normal plotting
-## plot(NULL, xlim=c(-180, 180), ylim=c(-90, 90))
-## expect_silent(occPlot <- occupancy(nobilis, long="decimalLongitude",lat="decimalLatitude", hex, plot=TRUE))
+# normal plotting
+plot(NULL, xlim=c(-180, 180), ylim=c(-90, 90))
+expect_silent(mstPlot <- mstlength(nobilis, long="decimalLongitude",lat="decimalLatitude", hex, plot=TRUE))
 
-## # reasonable column defaults for the data.frame-method
-## df <- as.data.frame(mat)
-## colnames(df) <- c("long", "lat")
-## expect_silent(occDFdefault <- occupancy(df, s=hex))
-## expect_equal(occDFdefault, occ)
+# reasonable column defaults for the data.frame-method
+df <- as.data.frame(mat)
+colnames(df) <- c("long", "lat")
+expect_silent(mstDFdefault <- mstlength(df, s=hex))
+expect_equal(mstDFdefault, mst)
 
-## #-------------------------------------------------------------------------------
-## # Full output/traceability 
-## #-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+# Full output/traceability 
+#-------------------------------------------------------------------------------
 
-## ## Complete dataset
-## expect_silent(occDFFull <- occupancy(x=nobilis, long="decimalLongitude",lat="decimalLatitude", s=hex, full=TRUE))
-## expect_true(inherits(occDFFull, "orange"))
-## expect_equal(occDF, occDFFull$estimate)
-## expect_equal(occDFFull$estimate, length(occDFFull$occupied))
+## Complete dataset
+expect_silent(mstDFFull <- mstlength(x=nobilis, long="decimalLongitude",lat="decimalLatitude", s=hex, full=TRUE))
+expect_true(inherits(mstDFFull, "orange"))
+expect_equal(mstDF, mstDFFull$estimate)
+expect_equal(mstDFFull$estimate, mandist(mstDFFull))
 
-## ## With missing values
-## ### First
-## expect_silent(occFirstNAdfFull <- occupancy(dfFirstNA, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
-## expect_true(inherits(occFirstNAdfFull, "orange"))
-## expect_equal(occFirstNAdf, occFirstNAdfFull$estimate)
-## expect_equal(length(occFirstNAdfFull$occupied), occFirstNAdfFull$estimate)
+## With missing values
+### First
+expect_silent(mstFirstNAdfFull <- mstlength(dfFirstNA, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
+expect_true(inherits(mstFirstNAdfFull, "orange"))
+expect_equal(mstFirstNAdf, mstFirstNAdfFull$estimate)
+expect_equal(mandist(mstFirstNAdfFull), mstFirstNAdfFull$estimate)
 
-## ### Second
-## expect_silent(occSecondNAdfFull <- occupancy(dfSecondNA, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
-## expect_true(inherits(occSecondNAdfFull, "orange"))
-## expect_equal(occSecondNAdf, occSecondNAdfFull$estimate)
-## expect_equal(length(occSecondNAdfFull$occupied), occSecondNAdfFull$estimate)
+### Second
+expect_silent(mstSecondNAdfFull <- mstlength(dfSecondNA, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
+expect_true(inherits(mstSecondNAdfFull, "orange"))
+expect_equal(mstSecondNAdf, mstSecondNAdfFull$estimate)
+expect_equal(mandist(mstSecondNAdfFull), mstSecondNAdfFull$estimate)
 
-## ### Last 
-## expect_silent(occLastNAdfFull <- occupancy(dfLastNA, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
-## expect_true(inherits(occLastNAdfFull, "orange"))
-## expect_equal(occLastNAdf, occLastNAdfFull$estimate)
-## expect_equal(length(occLastNAdfFull$occupied), occLastNAdfFull$estimate)
+### Last 
+expect_silent(mstLastNAdfFull <- mstlength(dfLastNA, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
+expect_true(inherits(mstLastNAdfFull, "orange"))
+expect_equal(mstLastNAdf, mstLastNAdfFull$estimate)
+expect_equal(mandist(mstLastNAdfFull), mstLastNAdfFull$estimate)
 
-## ## 0-length data 
-## expect_silent(occZerodfFull <- occupancy(dfZero, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
-## expect_true(inherits(occZerodfFull, "orange"))
-## expect_equal(occZerodfFull$estimate, 0L)
-## expect_equal(length(occZerodfFull$occupied), occZerodfFull$estimate)
+## 0-length data 
+expect_silent(mstZerodfFull <- mstlength(dfZero, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
+expect_true(inherits(mstZerodfFull, "orange"))
+expect_equal(mstZerodfFull$estimate, 0L)
+expect_equal(nrow(mstZerodfFull$index),0L)
+expect_equal(nrow(mstZerodfFull$show),0L)
+expect_equal(nrow(mstZerodfFull$cells),0L)
 
-## ## Singular data
-## expect_silent(occSingledfFull <- occupancy(dfSingle, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
-## expect_true(inherits(occSingledfFull, "orange"))
-## expect_equal(occSingleFull$estimate, 1L)
-## expect_equal(length(occSingleFull$occupied), occSingleFull$estimate)
+## Singular data
+expect_silent(mstSingledfFull <- mstlength(dfSingle, long="decimalLongitude",lat="decimalLatitude",s=hex, full=TRUE))
+expect_true(inherits(mstSingledfFull, "orange"))
+expect_equal(mstSingleFull$estimate, 0L)
+expect_equal(nrow(mstSingleFull$index), 1L)
 
  
-## # Plotting
-## p <- dev.cur()
-## while(p!=1){
-## 	dev.off()
-## 	p <- dev.cur()
-## }
-## expect_silent(occPlot <- occupancy(nobilis, long="decimalLongitude",lat="decimalLatitude", hex, plot=TRUE, full=TRUE))
+# Plotting
+p <- dev.cur()
+while(p!=1){
+	dev.off()
+	p <- dev.cur()
+}
+expect_silent(mstPlot <- mstlength(nobilis, long="decimalLongitude",lat="decimalLatitude", hex, plot=TRUE, full=TRUE))
 
-## # normal plotting
-## plot(NULL, xlim=c(-180, 180), ylim=c(-90, 90))
-## expect_silent(occPlot <- occupancy(nobilis, long="decimalLongitude",lat="decimalLatitude", hex, plot=TRUE, full=TRUE))
+# normal plotting
+plot(NULL, xlim=c(-180, 180), ylim=c(-90, 90))
+expect_silent(mstPlot <- mstlength(nobilis, long="decimalLongitude",lat="decimalLatitude", hex, plot=TRUE, full=TRUE))
 
 ## #-------------------------------------------------------------------------------
 ## # Wrong argumnets, appropriate defaults, plotting

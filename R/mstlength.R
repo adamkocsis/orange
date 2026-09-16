@@ -135,7 +135,7 @@ setMethod(
 setMethod(
 	"mstlength",
 	signature=c(x="matrix", s="trigrid"),
-	definition=function(x, s, long=NULL, lat=NULL, tax=NULL, dm=NULL, q=1, plot=FALSE, plot.args=NULL, full=FALSE){
+	definition=function(x, s, long=NULL, lat=NULL, dm=NULL, q=1, plot=FALSE, plot.args=NULL, full=FALSE){
 		# if the columns are given, make sure they are interpreted right!
 		if(!is.null(long) | !is.null(lat)) x <- x[, c(long, lat), drop=FALSE]
 		if(nrow(x)==0){
@@ -152,8 +152,6 @@ setMethod(
 				)
 				class(res) <- c(class(res), "orange")
 				return(res)
-				
-
 			}
 		}
 
@@ -168,7 +166,7 @@ setMethod(
 
 		# add an image of occupied cells
 		if(plot){
-			plot(s, rownames(newCoords), add=TRUE, col="#00661144", border="#FFFFeF44")
+			icosa::plot(s, rownames(newCoords), add=TRUE, col="#00661144", border="#FFFFeF44")
 		}
 		if(full){
 			res$cells <- newCoords
@@ -181,6 +179,44 @@ setMethod(
 	}
 )
 
+setMethod(
+	"mstlength",
+	signature=c(x="data.frame", s="trigrid"),
+	definition=function(x,s, long="long", lat="lat", tax=NULL, dm=NULL, q=1, plot=FALSE, plot.args=NULL, full=FALSE){
+		# the same as the matrix method
+		if(is.null(tax)){
+			x <- as.matrix(x[, c(long, lat)])
+			result <- mstlength(x, s=s, long=long, lat=lat, dm=dm,
+				q=q, plot=plot, plot.args=plot.args, full=full)
+		}
+		## }else{
+		## 	if(full) stop("Full output not yet implemented for tax-wise iteration.")
+		## 	if(plot) warning("Multi-taxon plotting is not yet supported.")
+		## 	if(is.null(dm)){
+		## 		result <- tapply(
+		## 			INDEX=x[,tax],
+		## 			X=x[, c(long, lat)],
+		## 			FUN=function(a){
+
+		## 				# get rid of unnecessary recursion
+		## 				a <- as.matrix(a)
+		## 				result <- mstlength(a, long=long, lat=lat, dm=dm,
+		## 					q=q, plot=FALSE, plot.args=plot.args, full=full)
+		## 				}
+		## 			)
+		## 			resNames <- names(result)
+		## 			dim(result) <- NULL
+		## 			names(result) <- resNames
+
+				
+		## 	# the distance matrix needs to be spliced!, and the
+		## 	}else{
+		## 		stop("Not yet!")
+		## 	}
+		## }
+		return(result)
+	}
+)
 ################################################################################
 # Internals
 ################################################################################
