@@ -27,17 +27,21 @@ setMethod(
 	"zone",	
 	signature=c(x="matrix"),
 #	package="orange",
-	def=function(x, long=NULL,lat=NULL, plot=FALSE, q=1){
+	def=function(x, lat=NULL, plot=FALSE, q=1){
 		if(q!=1) stop("Not yet!")
 		if(plot) stop("Not yet!")
+		if(nrow(x)==0) {
+			zb <- c(NA, NA)
+		}else{
 
-		if(!is.null(long) & !is.null(lat)) x <- x[,c(long, lat), drop=FALSE]
-		# subtract the longitude
-		north<- max(x[,2], na.rm=TRUE)
-		south<- min(x[,2], na.rm=TRUE)
+			if(!is.null(long)) x <- x[,c(lat), drop=FALSE]
+			# subtract the longitude
+			north<- max(x[,1], na.rm=TRUE)
+			south<- min(x[,1], na.rm=TRUE)
+			# the zonebox
+			zb <- c(south, north)
+		}
 
-		# the zonebox
-		zb <- c(south, north)
 		names(zb) <- c("south", "north")
 		class(zb) <- "zone"
 		return(zb)
@@ -52,6 +56,7 @@ setMethod(
 		# no taxon iteration
 		if(is.null(tax)){
 			x <- as.matrix(x[, c(long, lat)])
+			# use matrix method here
 			res <- zone(x, ...)
 
 		}else{

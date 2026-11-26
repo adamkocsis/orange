@@ -30,6 +30,7 @@ matFirstNA[1, ] <- NA
 expect_silent(zoneFirstNA <- zone(matFirstNA))
 zoneFirstNAmanual <- manual(matFirstNA)
 expect_equal(as.numeric(zoneFirstNA), zoneFirstNAmanual)
+expect_equal(class(zoneFirstNA), "zone")
 
 ### Second
 matSecondNA <- mat
@@ -37,6 +38,7 @@ matSecondNA[2, ] <- NA
 expect_silent(zoneSecondNA <- zone(matSecondNA))
 zoneSecondNAmanual <- manual(matSecondNA)
 expect_equal(as.numeric(zoneSecondNA), zoneSecondNAmanual)
+expect_equal(class(zoneSecondNA), "zone")
 
 ### Last 
 matLastNA <- mat
@@ -44,84 +46,33 @@ matLastNA[nrow(mat), ] <- NA
 expect_silent(zoneLastNA <- zone(matLastNA))
 zoneLastNAmanual <- manual(matLastNA)
 expect_equal(as.numeric(zoneLastNA), zoneLastNAmanual)
+expect_equal(class(zoneLastNA), "zone")
 
-## ## 0-length data 
-## matZero <- mat[0,]
-## expect_silent(zoneZero <- zone(matZero))
-## expect_equal(zoneZero, 0L)
-
-## ## Singular data
-## matSingle <- mat[1,, drop=FALSE]
-## expect_silent(occSingle <- occupancy(matSingle))
-## expect_equal(occSingle, 1L)
-
-## #-------------------------------------------------------------------------------
-## # Wrong argumnets, appropriate defaults, plotting
-## #-------------------------------------------------------------------------------
-## ## Duplicates=TRUE
-## # Should not run
-## expect_error(occMatDupl <- occupancy(mat, duplicates=TRUE))
-
- 
-## # one coordinate missing
-## matOneMiss <- mat
-## matOneMiss[1,1] <- NA
-## expect_warning(occOneMiss <- occupancy(matOneMiss))
-## expect_equal(occOneMiss, occFirstNA)
+## 0-length data 
+matZero <- mat[0,]
+expect_silent(zoneZero <- zone(matZero))
+expect_equal(as.numeric(zoneZero), as.numeric(c(NA, NA)))
+expect_equal(class(zoneZero), "zone")
 
 
-## ## Plotting
-## expect_error(occPlot <- occupancy(mat, plot=TRUE))
+## Singular data
+matSingle <- mat[1,, drop=FALSE]
+expect_silent(zoneSingle <- zone(matSingle))
+expect_equal(as.numeric(zoneSingle), manual(matSingle))
+expect_true(zoneSingle[1]==zoneSingle[2])
+expect_equal(class(zoneSingle), "zone")
+
+#-------------------------------------------------------------------------------
+# Wrong argumnets, appropriate defaults, plotting
+#-------------------------------------------------------------------------------
+## Duplicates=TRUE
+# Should not run
+expect_error(zone(mat, duplicates=TRUE))
+
+## ## Plotting - not yet!
+expect_error(zonePlot <- zone(mat, plot=TRUE))
 
 
-## #-------------------------------------------------------------------------------
-## # Full output/tracability 
-## #-------------------------------------------------------------------------------
-
-## ## Complete dataset
-## expect_silent(occMatFull <- occupancy(mat, full=TRUE))
-## expect_true(inherits(occMatFull, "orange"))
-## expect_equal(names(occMatFull), c("estimate", "occupied"))
-## expect_equal(occMatFull$estimate, nrow(occMatFull$occupied))
-## # same as previous
-## expect_equal(occMatFull$estimate, occMat)
-
-
-## ## With missing values
-## ### First
-## expect_silent(occFirstNAfull <- occupancy(matFirstNA, full=TRUE))
-## expect_true(inherits(occFirstNAfull, "orange"))
-## expect_equal(occFirstNA, occFirstNAfull$estimate)
-## expect_equal(occFirstNAfull$estimate, nrow(occFirstNAfull$occupied))
-
-## ### Second
-## expect_silent(occSecondNAfull <- occupancy(matSecondNA, full=TRUE))
-## expect_true(inherits(occSecondNAfull, "orange"))
-## expect_equal(occSecondNA, occSecondNAfull$estimate)
-## expect_equal(occSecondNAfull$estimate, nrow(occSecondNAfull$occupied))
-
-## ### Last 
-## expect_silent(occLastNAfull <- occupancy(matLastNA, full=TRUE))
-## expect_true(inherits(occLastNAfull, "orange"))
-## expect_equal(occLastNA, occLastNAfull$estimate)
-## expect_equal(occLastNAfull$estimate, nrow(occLastNAfull$occupied))
-
-## ## 0-length data 
-## expect_silent(occZeroFull <- occupancy(matZero, full=TRUE))
-## expect_true(inherits(occZeroFull, "orange"))
-## expect_equal(occZeroFull$estimate, 0L)
-## expect_equal(nrow(occZeroFull$occupied), 0L)
-
-## ## Singular data
-## expect_silent(occSingleFull <- occupancy(matSingle, full=TRUE))
-## expect_true(inherits(occSingleFull, "orange"))
-## expect_equal(occSingleFull$estimate, 1L)
-## expect_equal(nrow(occSingleFull$occupied), 1L)
-
-
-## #-------------------------------------------------------------------------------
-## # Wrong argumnets, appropriate defaults, plotting
-## #-------------------------------------------------------------------------------
 
 
 ## ################################################################################
