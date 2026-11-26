@@ -144,4 +144,29 @@ pushFromPoint <- function(sourcePoint, dists, otherPoint, output="polar"){
 
 }
 
+#' Calculate the area of a spherical cap
+#'
+#' @param phi The latitude of the parallel where the cap starts.
+#' @param r Radius of the sphere.
+#' @return If r is given, the area of the surface covered by the cap.
+#' If r is not given, then the proportion of the sphere's area.
+#' @noRd
+CapArea <- function(phi, r=NULL){
+	# calculate polar angle
+	polar <- 90-phi
 
+	# translate to radian
+	rad <- polar/180*pi
+
+	# cap area with unit sphere
+	A <- 2 * pi * (1- cos(rad))
+
+	# scale this, if given
+	if(!is.null(r)) {
+		return(A * r^2)
+	}else{
+		# scale to the total globe
+		A / (4*pi)
+	}
+	
+}
