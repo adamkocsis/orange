@@ -4,6 +4,8 @@
 \alias{mstlength}
 \alias{mstlength,matrix,missing-method}
 \alias{mstlength,data.frame,missing-method}
+\alias{mstlength,matrix,trigrid-method}
+\alias{mstlength,data.frame,trigrid-method}
 \title{Calculate ranges with the minimum spanning tree length method}
 \usage{
 mstlength(x, s, ...)
@@ -13,7 +15,6 @@ mstlength(x, s, ...)
   dm = NULL,
   long = NULL,
   lat = NULL,
-  duplicates = FALSE,
   plot = FALSE,
   plot.args = NULL,
   full = FALSE,
@@ -26,7 +27,31 @@ mstlength(x, s, ...)
   lat = "lat",
   tax = NULL,
   dm = NULL,
-  duplicates = FALSE,
+  q = 1,
+  plot = FALSE,
+  plot.args = NULL,
+  full = FALSE
+)
+
+\S4method{mstlength}{matrix,trigrid}(
+  x,
+  s,
+  long = NULL,
+  lat = NULL,
+  dm = NULL,
+  q = 1,
+  plot = FALSE,
+  plot.args = NULL,
+  full = FALSE
+)
+
+\S4method{mstlength}{data.frame,trigrid}(
+  x,
+  s,
+  long = "long",
+  lat = "lat",
+  tax = NULL,
+  dm = NULL,
   q = 1,
   plot = FALSE,
   plot.args = NULL,
@@ -45,8 +70,6 @@ mstlength(x, s, ...)
 \item{long}{\code{character}, column name of the longitudes.}
 
 \item{lat}{\code{character}, column name of the latitudes.}
-
-\item{duplicates}{\code{logical}, should identical coordinates be included in the calculation (default is \code{FALSE})}
 
 \item{plot}{Logical, should the result be plotted? Will plot over active plot (as in \code{add=TRUE}).}
 
