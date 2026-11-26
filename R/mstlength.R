@@ -179,41 +179,42 @@ setMethod(
 	}
 )
 
+#' @rdname mstlength
 setMethod(
 	"mstlength",
 	signature=c(x="data.frame", s="trigrid"),
-	definition=function(x,s, long="long", lat="lat", tax=NULL, dm=NULL, q=1, plot=FALSE, plot.args=NULL, full=FALSE){
+	definition=function(x,s, long="long", lat="lat", tax=NULL, dm=NULL,
+		q=1, plot=FALSE, plot.args=NULL, full=FALSE){
+		if(nrow(x)==0) return(numeric())
 		# the same as the matrix method
 		if(is.null(tax)){
 			x <- as.matrix(x[, c(long, lat)])
 			result <- mstlength(x, s=s, long=long, lat=lat, dm=dm,
 				q=q, plot=plot, plot.args=plot.args, full=full)
-		}
-		## }else{
+		}else{
 		## 	if(full) stop("Full output not yet implemented for tax-wise iteration.")
-		## 	if(plot) warning("Multi-taxon plotting is not yet supported.")
-		## 	if(is.null(dm)){
-		## 		result <- tapply(
-		## 			INDEX=x[,tax],
-		## 			X=x[, c(long, lat)],
-		## 			FUN=function(a){
-
-		## 				# get rid of unnecessary recursion
-		## 				a <- as.matrix(a)
-		## 				result <- mstlength(a, long=long, lat=lat, dm=dm,
-		## 					q=q, plot=FALSE, plot.args=plot.args, full=full)
-		## 				}
-		## 			)
-		## 			resNames <- names(result)
-		## 			dim(result) <- NULL
-		## 			names(result) <- resNames
+		 	if(plot) warning("Multi-taxon plotting is not yet supported.")
+			if(is.null(dm)){
+				# get the centers of cells
+				cents <- icosa::centers(s) 
+				colnames(cents) <- c("clong", "clat")
+				# locate the individual coordinates
+				x$cells<- icosa::locate(s, x[, c(long, lat)])
+				# get rid of those entries where either long or lat was NA -> missing cells
+				x <- x[!is.na(x$cells), ]
+				x <- cbind(x, cents[x$cells,, drop=FALSE])
+				# simplifiy
+				simpler <- unique(x[, c("species", "clong", "clat")])
+				# and then delegate completely to the data.frame - tax method
+				result <- mstlength(simpler, long="clong", lat="clat",
+					tax=tax, full=full, q=q)
 
 				
-		## 	# the distance matrix needs to be spliced!, and the
-		## 	}else{
-		## 		stop("Not yet!")
-		## 	}
-		## }
+			# the distance matrix needs to be spliced!, and the
+			}else{
+				stop("Not yet!")
+			}
+		}
 		return(result)
 	}
 )
