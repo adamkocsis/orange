@@ -38,6 +38,17 @@ setGeneric(
 	}
 )
 
+#' @rdname latrange
+setMethod(
+	"latrange",
+	signature=c(x="zone"),
+	def= function(x){
+		res <- x['north'] - x['south']
+		# get rid of the names
+		names(res) <- NULL
+		return(res)
+	}
+)
 # coordinate pairs
 #' @rdname latrange
 setMethod(
