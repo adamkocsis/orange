@@ -49,6 +49,7 @@ setMethod(
 		return(res)
 	}
 )
+
 # coordinate pairs
 #' @rdname latrange
 setMethod(
@@ -65,25 +66,25 @@ setMethod(
 		if(sum(notMiss)!=0){
 			x <- x[notMiss, , drop=FALSE]
 			# the result
-			ranVals <- range(x[, 2])
+			zo <- zone(x)
 		}else{
-			ranVals <- c(NA, NA)
+			zo <- zone(as.numeric(c(NA, NA)))
 		}
 		if(plot){
 			if(is.null(plot.args)) plot.args <- list(col="#BB0000", lty=2, lwd=2)
-			arguments <- c(list(h=ranVals), plot.args)
+			arguments <- c(list(h=zo), plot.args)
 			# if no plots are open yet, make one!
 			if(dev.cur()<=1) plot(x)
 			do.call(abline, arguments)
 		}
 		# a single estimate
-		estimate <- ranVals[2]-ranVals[1]
+		estimate <- zo[2]-zo[1]
 
 		# full result vs estimate only
 		if(full){
 			result <- list(
 				estimate=estimate,
-				range=ranVals
+				zone=zo
 			)
 		}else{
 			result <- estimate

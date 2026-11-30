@@ -16,13 +16,13 @@ zone(x, ...)
 \S4method{zone}{data.frame}(x, lat = "lat", long = NULL, ...)
 }
 \arguments{
-\item{x}{Either a 2D numeric \code{matrix} with two columns: longitudes and latitudes, a \code{data.frame} with the same information.}
+\item{x}{Either a two-value numeric vector (latitude bounds), a 2D numeric \code{matrix} with two columns: longitudes and latitudes, a \code{data.frame} with the same information.}
 
 \item{...}{Arguments passed to class-specific methods.}
 
 \item{lat}{\code{character}, column name of the latitutdes.}
 
-\item{long}{\code{character}, column name of the longitudes. Not used, kept here for interface standardization purposes.}
+\item{long}{\code{character}, column name of the longitudes. Not used, kept here for interface standardization.}
 
 \item{plot}{Logical, should the result be plotted? Will plot over active plot (as in \code{add=TRUE}), if here is any.}
 

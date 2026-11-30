@@ -20,3 +20,8 @@ expect_error(zone(c(30)))
 # out of bounds
 expect_error(zone(c(30, 92)))
 expect_error(zone(c(30, -92)))
+
+# missing
+expect_silent(mis <- zone(as.numeric(c(NA, NA))))
+expect_equal(as.numeric(mis), as.numeric(c(NA, NA)))
+

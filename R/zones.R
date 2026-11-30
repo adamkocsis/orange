@@ -33,8 +33,12 @@ setMethod(
 	signature=c(x="numeric"),
 	def=function(x){
 		if(length(x)!=2) stop("Provide a single southern and northern latitude.")
-		if(any(x< -90) | any(x> 90)) stop("Provide valid latitudes for the zone's boundaries.")
-		zb <- range(x)
+		if(all(is.na(x))){
+			zb <- c(NA, NA)
+		} else{
+			if(any(x< -90) | any(x> 90)) stop("Provide valid latitudes for the zone's boundaries.")
+			zb <- range(x)
+		}
 		names(zb) <- c("south", "north")
 		class(zb) <- "zone"
 		return(zb)

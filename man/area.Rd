@@ -4,10 +4,15 @@
 \alias{area,zone-method}
 \title{Calculate area of various geometries}
 \usage{
-\S4method{area}{zone}(x)
+\S4method{area}{zone}(x, metric = "area", sphererad = authRadius)
 }
 \arguments{
 \item{x}{The geometry object.}
+
+\item{metric}{\code{character} What metric should be used for area of the hull? \code{area} returns the values in square of the unit of \code{sphererad} (defaults to square km),
+\code{prop} returns the area as a proportion of the sphere, \code{count} returns the area as the number of components it occupies in \code{s}, when applicable.}
+
+\item{sphererad}{\code{numeric} The radius of the sphere used in the calculations, defaults to the authalic radius of Earth in km (6370.997).}
 }
 \description{
 Calculate area of various geometries

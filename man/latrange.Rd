@@ -2,11 +2,14 @@
 % Please edit documentation in R/latrange.R
 \name{latrange}
 \alias{latrange}
+\alias{latrange,zone-method}
 \alias{latrange,matrix-method}
 \alias{latrange,data.frame-method}
 \title{Calculate latitudinal ranges}
 \usage{
 latrange(x, ...)
+
+\S4method{latrange}{zone}(x)
 
 \S4method{latrange}{matrix}(
   x,
