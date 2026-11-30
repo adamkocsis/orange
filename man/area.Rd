@@ -17,3 +17,8 @@
 \description{
 Calculate area of various geometries
 }
+\examples{
+# define a zone and calculat its area
+tropics<- zone(c(-30, 30))
+area(tropics, metric="prop")
+}

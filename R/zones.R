@@ -91,7 +91,7 @@ setMethod(
 
 
 ################################################################################
-# 2. Methods of the zone class follows. 
+# 2. Methods of the zone class follow. 
 ################################################################################
 
 #' Calculate area of various geometries
@@ -101,7 +101,11 @@ setMethod(
 #' \code{prop} returns the area as a proportion of the sphere, \code{count} returns the area as the number of components it occupies in \code{s}, when applicable.
 #' @param sphererad \code{numeric} The radius of the sphere used in the calculations, defaults to the authalic radius of Earth in km (6370.997).
 #' @rdname area
-#' @export area 
+#' @export area
+#' @examples
+#' # define a zone and calculat its area
+#' tropics<- zone(c(-30, 30))
+#' area(tropics, metric="prop")
 setMethod(
 	"area",
 	signature=c(x="zone"),

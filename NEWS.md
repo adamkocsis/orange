@@ -1,5 +1,12 @@
 # Change log of the R package 'orange'
 
+# orange 0.2.0 - 2026-11-30
+
+## Added
+ 
+- The `area` generic function to calculate the areas of various geometries.
+- The `zone` function to instantiate a symbolic class zone. 
+
 # orange 0.1.0 - 2026-08-23
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22814665.svg)](https://doi.org/10.5281/zenodo.22814665)
