@@ -14,7 +14,18 @@ setwd(wd)
 cl <- parallel::makeCluster(4, outfile="")
 parallel::clusterCall(cl, source, "orange/tests/source.R")
 
-# the range metrics
+################################################################################
+# GEOMETRY-RELATED
+################################################################################
+# Small circle tests
+sc_results <- run_test_dir("orange/tests/smallcircles", cluster=cl)
+
+# Zone tests
+zone_results <- run_test_dir("orange/tests/zone", cluster=cl)
+
+################################################################################
+# EXTENT-RELATED
+################################################################################
 # # Refactored
 occupancy_results <- run_test_dir("orange/tests/occupancy", cluster=cl)
 
@@ -24,12 +35,13 @@ latrange_results <- run_test_dir("orange/tests/latrange", cluster=cl)
 mstlength_results <- run_test_dir("orange/tests/mstlength", cluster=cl)
 radius_results <- run_test_dir("orange/tests/radius", cluster=cl)
 
+################################################################################
+# SHAPE-RELATED
+################################################################################
+
 # the shape metrics
 centroid_results <- run_test_dir("orange/tests/centroid", cluster=cl)
 gappiness_results <- run_test_dir("orange/tests/gappiness", cluster=cl)
-
-# Small circle tests
-sc_results <- run_test_dir("orange/tests/smallcircles", cluster=cl)
 
 # Finish
 stopCluster(cl)
