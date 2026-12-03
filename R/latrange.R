@@ -79,6 +79,7 @@ setMethod(
 		}
 		# a single estimate
 		estimate <- zo[2]-zo[1]
+		names(estimate) <- NULL
 
 		# full result vs estimate only
 		if(full){
@@ -86,6 +87,7 @@ setMethod(
 				estimate=estimate,
 				zone=zo
 			)
+			class(result) <- "orange"
 		}else{
 			result <- estimate
 		}
@@ -111,9 +113,11 @@ setMethod(
 			res<- tapply(X=x[, c(long,lat)], INDEX=x[,tax], FUN=function(a){
 				latrange(as.matrix(a), duplicates=duplicates, plot=FALSE, plot.args=NULL, q=q, full=full)
 			})
-			resNames <- names(res)
-			dim(res) <- NULL
-			names(res) <- resNames
+			if(!full){
+				resNames <- names(res)
+				dim(res) <- NULL
+				names(res) <- resNames
+			}
 
 		}else{
 			# fall back to matrix method

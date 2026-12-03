@@ -27,11 +27,11 @@ zone_results <- run_test_dir("orange/tests/zone", cluster=cl)
 # EXTENT-RELATED
 ################################################################################
 # # Refactored
+latrange_results <- run_test_dir("orange/tests/latrange", cluster=cl)
 occupancy_results <- run_test_dir("orange/tests/occupancy", cluster=cl)
 
 # # to do
 maxdist_results <- run_test_dir("orange/tests/maxdist", cluster=cl)
-latrange_results <- run_test_dir("orange/tests/latrange", cluster=cl)
 mstlength_results <- run_test_dir("orange/tests/mstlength", cluster=cl)
 radius_results <- run_test_dir("orange/tests/radius", cluster=cl)
 
