@@ -15,6 +15,7 @@ qTest <- FALSE
 #' @param plot Logical, should the result be plotted? Will plot over active plot (as in \code{add=TRUE}), if here is any.
 #' @param plot.args List arguments passed to the plotting function: \code{points}.
 #' @param full \code{logical}, should only the estimate (\code{FALSE}) be returned, or additional data as well?(\code{TRUE}).
+#' @param listarray If the full traceable output is required, should this be organized with list-array (native output of tapply).
 #' @param ... Arguments passed to class-specific methods.
 #' @return Either a single numeric or a list with an estimate and other information. If iterated using `tax`, then either a named vector or list of lists.
 #' @rdname latrange
@@ -100,7 +101,7 @@ setMethod(
 setMethod(
 	"latrange",
 	signature=c(x="data.frame"),
-	definition=function(x,tax=NULL, q=1, long="long", lat="lat", duplicates=FALSE, plot=FALSE, plot.args=NULL, full=FALSE){
+	definition=function(x,tax=NULL, q=1, long="long", lat="lat", duplicates=FALSE, plot=FALSE, plot.args=NULL, full=FALSE, listarray=TRUE){
 
 		if(!all(c(long, lat) %in% colnames(x))) stop("The 'long' and 'lat' parameters must be valid column names.")
 		x <- x[,c(tax, long, lat)]
@@ -117,6 +118,27 @@ setMethod(
 				resNames <- names(res)
 				dim(res) <- NULL
 				names(res) <- resNames
+			}else{
+				# matrix output
+				if(!listarray){
+					# create a matrix
+					resMat <- matrix(NA, ncol=3, nrow=length(res))
+					colnames(resMat) <- c("estimate", "south", "north")
+
+					# if there is something to put in there
+					if(length(res)>0){
+						# go through every taxon
+						for(i in 1:length(res)){
+							resMat[i,1]<- res[[i]]$estimate
+							resMat[i,2:3 ]<- res[[i]]$zone
+						}
+						rownames(resMat) <- names(res)
+					}
+					# and overwrite results
+					res <- resMat
+					
+
+				}
 			}
 
 		}else{

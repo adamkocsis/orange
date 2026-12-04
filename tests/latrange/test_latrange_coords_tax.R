@@ -159,6 +159,53 @@ expect_warning(lrPlot <- latrange(pinna, long="decimalLongitude", lat="decimalLa
 
 expect_error(latrange(pinna, long="decimalLongitude", lat="decimalLatitude",  tax="wrong", full=TRUE))
 
+
+#-------------------------------------------------------------------------------
+# NOn-listarray type return
+#-------------------------------------------------------------------------------
+manualMatrix <- function(x){
+	# create contiainer
+	ta <-levels(factor(x$species))
+	res <- matrix(NA, ncol=3, nrow=length(ta))
+	rownames(res) <- ta
+	colnames(res) <-c("estimate", "south", "north")
+
+	# for loop to make sure!
+	for(i in 1:length(ta)){
+		thisTa <- x[which(x$species==ta[i]), ]
+		# omit missing values
+		res[i,2:3] <- range(thisTa$decimalLatitude, na.rm=TRUE)
+		res[i,1] <- diff(res[i,2:3])
+
+	}
+
+	return(res)
+}
+
+
+# Full
+expect_silent(lrFullMat <- latrange(pinna, long="decimalLongitude", lat="decimalLatitude", tax="species", full=TRUE, listarray=FALSE))
+expect_true(inherits(lrFullMat, "matrix"))
+expect_true(all(lrFullMat[,1]==apply(lrFullMat[,2:3], 1, diff)))
+expect_equal(lrFullMat, manualMatrix(pinna))
+
+## With missing values - last
+expect_silent(lrFullLastMat <- latrange(naLast, long="decimalLongitude", lat="decimalLatitude", tax="species", full=TRUE, listarray=FALSE))
+expect_true(inherits(lrFullLastMat, "matrix"))
+expect_equal(lrFullLastMat, manualMatrix(naLast))
+
+## 0-length data 
+expect_silent(lrZeroMat <- latrange(naZero, long="decimalLongitude", lat="decimalLatitude", tax="species", full=TRUE, listarray=FALSE))
+expect_true(inherits(lrZeroMat, "matrix"))
+expect_equal(nrow(lrZeroMat), 0L)
+
+## Singular data
+expect_silent(lrSingleMat <- latrange(naSingle, long="decimalLongitude", lat="decimalLatitude", tax="species", full=TRUE, listarray=FALSE))
+expect_true(inherits(lrSingleMat, "matrix"))
+expect_equal(nrow(lrSingleMat), 1L)
+expect_equal(lrSingleMat[1], lrSingleMat[3]-lrSingleMat[2])
+
+
 ################################################################################
 # 2. sf data with tax 
 ################################################################################

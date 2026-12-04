@@ -31,7 +31,8 @@ latrange(x, ...)
   duplicates = FALSE,
   plot = FALSE,
   plot.args = NULL,
-  full = FALSE
+  full = FALSE,
+  listarray = TRUE
 )
 }
 \arguments{
@@ -54,6 +55,8 @@ latrange(x, ...)
 \item{full}{\code{logical}, should only the estimate (\code{FALSE}) be returned, or additional data as well?(\code{TRUE}).}
 
 \item{tax}{\code{character}, used only in the \code{data.frame} method. Column name of groups (e.g. taxa) that allows the iteration of the method for multiple groups.}
+
+\item{listarray}{If the full traceable output is required, should this be organized with list-array (native output of tapply).}
 }
 \value{
 Either a single numeric or a list with an estimate and other information. If iterated using `tax`, then either a named vector or list of lists.
