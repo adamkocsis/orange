@@ -370,7 +370,7 @@ These metrics are available only in those cases when `s` is a self-sufficient sp
 
 ### Relative proportional occupancies
 
-In contrast, *relative proportional occupancies* express how many out of the **sampled** spatial slots is occupied by the data, where what is sampled is given by `x` itself. For instance, when a `tax` argument is used to iterate the calculation of the metric across different taxa, the relative proportional occupancies will return how many of the spatial slots out of the totally sampled ones are occupied by a taxon. This can be particularly useful when comparing data from multiple temporal horizons, where the spatial coverage of overall sampling varies. When this method is triggered with `tax=NULL`, the estimates default to `1.0` (i.e. total occupancy).
+In contrast, *relative proportional occupancies* expresses how many out of the **sampled** spatial slots is occupied by the data, where what is sampled is given by `x` itself. For instance, when a `tax` argument is used to iterate the calculation of the metric across different taxa, the relative proportional occupancies will return how many of the spatial slots out of the totally sampled ones are occupied by a taxon. This can be particularly useful when comparing data from multiple temporal horizons, where the spatial coverage of overall sampling varies. When this method is triggered with `tax=NULL`, the estimates default to `1.0` (i.e. total occupancy).
 
 * * *
 
@@ -438,14 +438,16 @@ The visualization of the method is based on a histogram.
 
 #### Overview
 
-|    | Internal Name | Method             | Args                                | What it does                                          |
-|----|---------------|--------------------|-------------------------------------|-------------------------------------------------------|
-| ✅ | `range`       | `x`: *coordmat*    | `q=1`, `long`, `lat`                | Latitudinal range of a long-lat point cloud.          |
-| ✅ | `range`       | `x`: *coorddat*,   | `q=1`, `tax` , `long`, `lat`        | Latitudinal range of a long-lat point cloud.          |
-| ❌ | `range`       | `x`: *coordmat*,   | `q<1`, `long`, `lat`                | Quantile latitudinal range of a long-lat point cloud. |
-| ❌ | `range`       | `x`: *coorddat*,   | `q<1`, `tax` , `long`, `lat`        | Quantile latitudinal range of a long-lat point cloud. |
-| ❌ | `range`       | `x`: *SpatRaster*, | `q=1`, `long`, `lat`, `threshold=0` | Latitudinal range of an `SpatRaster`.                 |
-| ❌ | `range`       | `x`: *sf-points*,  | `q=1`, `long`, `lat`                | Latitudinal range of an `sf` point cloud.               |
+|    | Internal Name | Method           | Args                                | What it does                                              |
+|----|---------------|------------------|-------------------------------------|-----------------------------------------------------------|
+| ✅ | `base::range` | `x`: *coordmat*  | `q=1`, `long`, `lat`                | Latitudinal range of a long-lat point cloud.              |
+| ✅ | `base::range` | `x`: *coorddat*, | `q=1`, `tax` , `long`, `lat`        | Latitudinal range of a long-lat point cloud.              |
+| ❌ | `base::range` | `x`: *coordmat*, | `q<1`, `long`, `lat`                | Quantile latitudinal range of a long-lat point cloud.     |
+| ❌ | `base::range` | `x`: *coorddat*, | `q<1`, `tax` , `long`, `lat`        | Quantile latitudinal range of a long-lat point cloud.     |
+| ❌ | `base::range` | `x`: *rast*,     | `q=1`, `long`, `lat`, `threshold=0` | Latitudinal range of thresholded area in a  `SpatRaster`. |
+| ❌ | `sf::st_bbox` | `x`: *sf*,       | `q=1`, `long`, `lat`                | Latitudinal range of an `sf` point cloud or polygon.      |
+| ❌ | `sf::st_bbox` | `x`: *hull*,     | `q=1`, `long`, `lat`                | Latitudinal range of a `hull`-class object.               |
+|    |               |                  |                                     |                                                           |
 
 
 #### Latitudinal range of a long-lat point cloud
@@ -477,14 +479,15 @@ Returns the latitudinal range of a single or multiple longitude-latitude point c
 
 ### Fixed radius - `fixrad`
 
-The generic of this metric is the `fixrad` function. For convenience, the alias `` is also provided. This metric is similar to the Maximum Distance, but instead of calculating a full distance matrix, distances compared to a single point are assessed. This point defaults to the centroid.
+The generic of this metric is the `fixrad` function.  This metric is similar to the Maximum Distance, but instead of calculating a full distance matrix, distances compared to a single point are assessed. This point defaults to the centroid.
 
 #### Overview
 
-| In | Internal Name   | Main Input                                | What it does                            |
-|----|-----------------|-------------------------------------------|-----------------------------------------|
-| ✅ | `fixrad_coords` | `x`=coords, `p`=centroid(coords)          | The centroid radius of the point cloud. |
-| ✅ | `fixrad_coords` | `x`=coords, `p`=centroid(coords), `q`=*q* | The centroid radius of the point cloud. |
+| In | Internal Name   | Main Input                                    | What it does                                             |
+|----|-----------------|-----------------------------------------------|----------------------------------------------------------|
+| ✅ | `fixrad_coords` | `x`=coords, `p`=centroid(coords)              | The centroid radius of the point cloud.                  |
+| ✅ | `fixrad_coords` | `x`=coords, `p`=centroid(coords), `q`=*q*     | The centroid radius of the point cloud, with a quantile. |
+| ❌ | NOTYET          | `x`=rast, `p`=centroid(coords), `threshold`=0 | Centroid radius of a thresholded region in a raster.     |
 
 
 #### Centroid radius
@@ -512,7 +515,10 @@ The method calculates every point's distance to the centroid, tabulates the freq
 
 ### Zonal area
 
+Piggybacks on the `latrange` methods. Takes the latitudinal range's endpoints and calculates the area of the zone covered by it.
+
 ### Minimum Spanning Tree (MST) Length
+
 #### Overview
 
 |    | Internal Name      | Method                       | Args                          | What it does                                                                                                                              |

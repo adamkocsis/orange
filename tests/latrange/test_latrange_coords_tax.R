@@ -1,5 +1,5 @@
-# Occupancy tests
-# x: points, s: icosa, iterated with tax
+# Latrange tests
+# x: points, iterated with tax
 
 # Setup
 library(tinytest)

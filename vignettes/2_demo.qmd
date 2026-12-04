@@ -86,7 +86,7 @@ points(cent[1], cent[2], pch=3, col="red", cex=3, lwd=3)
 ```
 
 
-Most functions in `orange` have built-in plotting features, which will add the corresponding visualization on an already opened plot. This can be invoked with including `plot=TRUE`:
+Most functions in `orange` have built-in plotting features, which will add the corresponding visualization on an already active plot. This can be invoked with including `plot=TRUE`:
 
 ```{r}
 emptymap()
