@@ -113,32 +113,36 @@ setMethod(
 
 		south <- x['south']
 		north <- x['north']
-		if(north<south) stop("No way!")
+		if(!is.na(south) & !is.na(north)){
+			if(north<south) stop("No way!")
 
-		# both positive exclusively northern hemispehre
-		if(north>0 & south>=0){
-			res <- CapArea(south)- CapArea(north)
-		}
+			# both positive exclusively northern hemispehre
+			if(north>0 & south>=0){
+				res <- CapArea(south)- CapArea(north)
+			}
 
-		# both hemispheres - need to add up
-		if(north>0 & south <0){
-			northern <- 0.5 - CapArea(north)
-			southern <- 0.5 - CapArea(-south)
-			res <- northern + southern
+			# both hemispheres - need to add up
+			if(north>0 & south <0){
+				northern <- 0.5 - CapArea(north)
+				southern <- 0.5 - CapArea(-south)
+				res <- northern + southern
 
-		}
+			}
 
-		if(north<=0 & south <=0){
-			res <- CapArea(-north) - CapArea(-south)
-		}
-		names(res) <-NULL
-		if(metric=="prop"){
-			return(res)
-		}
-		if(metric=="area"){
-			res <- 4 * pi * sphererad^2*res
-			return(res)
+			if(north<=0 & south <=0){
+				res <- CapArea(-north) - CapArea(-south)
+			}
+			names(res) <-NULL
+			if(metric=="prop"){
+				return(res)
+			}
+			if(metric=="area"){
+				res <- 4 * pi * sphererad^2*res
+				return(res)
 
+			}
+		}else{
+			return(NA)
 		}
 	}
 )
