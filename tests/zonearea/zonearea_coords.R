@@ -90,6 +90,9 @@ expect_silent(zaPlot <- zonearea(mat, plot=TRUE))
 expect_silent(zaArea <- zonearea(mat, long="decimalLongitude", lat="decimalLatitude", metric="area"))
 expect_equal(zaArea, za*(orange:::authRadius^2)*4*pi)
 
+expect_silent(zaAreaUnit <- zonearea(mat, long="decimalLongitude", lat="decimalLatitude", metric="area", sphererad=1))
+expect_equal(zaAreaUnit, za*4*pi)
+
 #-------------------------------------------------------------------------------
 # Full output/tracability 
 #-------------------------------------------------------------------------------
