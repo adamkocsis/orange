@@ -1,11 +1,12 @@
 # Change log of the R package 'orange'
 
-# orange 0.2.0 - 2026-12-04
+# orange 0.2.0-2 - 2026-12-04
 
 ## Added
  
 - The `area` generic function to calculate the areas of various geometries.
 - The `zone` function to instantiate a symbolic class zone. 
+- The `zonearea` range size/extent metric function. 
 - The `latrange` function gained the `listarray` parameter.
 
 # orange 0.1.0 - 2026-08-23
