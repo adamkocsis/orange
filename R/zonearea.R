@@ -33,7 +33,7 @@ qTest <- FALSE
 #' # Number of unique coordinate pairs
 #' za <- zonearea(nobilis, long="decimalLongitude", lat="decimalLatitude", full=TRUE)
 #'
-#' abline(h=lr$range, col="darkred", lty=3, lwd=4)
+#' plot(za$zone, col="darkred", lty=3, lwd=4)
 setGeneric(
 	name="zonearea",
 	package="orange",

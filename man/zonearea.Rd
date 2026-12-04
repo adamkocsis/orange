@@ -9,7 +9,7 @@
 \usage{
 zonearea(x, ...)
 
-\S4method{zonearea}{zone}(x)
+\S4method{zonearea}{zone}(x, metric = "prop", sphererad = authRadius)
 
 \S4method{zonearea}{matrix}(
   x,
@@ -19,7 +19,9 @@ zonearea(x, ...)
   duplicates = FALSE,
   plot = FALSE,
   plot.args = NULL,
-  full = FALSE
+  full = FALSE,
+  metric = "prop",
+  sphererad = authRadius
 )
 
 \S4method{zonearea}{data.frame}(
@@ -32,13 +34,20 @@ zonearea(x, ...)
   plot = FALSE,
   plot.args = NULL,
   full = FALSE,
-  listarray = TRUE
+  listarray = TRUE,
+  metric = "prop",
+  sphererad = authRadius
 )
 }
 \arguments{
 \item{x}{Either a 2D numeric \code{matrix} with two columns: longitudes and latitudes, a \code{data.frame} with the same information.}
 
 \item{...}{Arguments passed to class-specific methods.}
+
+\item{metric}{\code{character} What metric should be used for area of the hull? \code{"area"} returns the values in square of the unit of \code{"sphererad"},
+\code{prop} returns the area as a proportion of the sphere (default).}
+
+\item{sphererad}{\code{numeric} The radius of the sphere used in the calculations, defaults to the authalic radius of Earth in km (6370.997).}
 
 \item{long}{\code{character}, column name of the longitudes. (Not actually used, included for input consistency)}
 
@@ -74,5 +83,5 @@ plot(nobilis[c("decimalLongitude", "decimalLatitude")], pch=16, col="#00BBAA66")
 # Number of unique coordinate pairs
 za <- zonearea(nobilis, long="decimalLongitude", lat="decimalLatitude", full=TRUE)
 
-abline(h=lr$range, col="darkred", lty=3, lwd=4)
+plot(za$zone, col="darkred", lty=3, lwd=4)
 }

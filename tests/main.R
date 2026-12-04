@@ -29,6 +29,7 @@ zone_results <- run_test_dir("orange/tests/zone", cluster=cl)
 # # Refactored
 latrange_results <- run_test_dir("orange/tests/latrange", cluster=cl)
 occupancy_results <- run_test_dir("orange/tests/occupancy", cluster=cl)
+zonearea_results <- run_test_dir("orange/tests/zonearea", cluster=cl)
 
 # # to do
 maxdist_results <- run_test_dir("orange/tests/maxdist", cluster=cl)

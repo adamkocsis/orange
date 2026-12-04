@@ -74,5 +74,5 @@ plot(nobilis[c("decimalLongitude", "decimalLatitude")], pch=16, col="#00BBAA66")
 # Number of unique coordinate pairs
 lr <- latrange(nobilis, long="decimalLongitude", lat="decimalLatitude", full=TRUE)
 
-abline(h=lr$range, col="darkred", lty=3, lwd=4)
+plot(lr$zone, col="darkred", lty=3, lwd=4)
 }
